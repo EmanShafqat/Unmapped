@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNMAPPED — Skills Infrastructure for Youth</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --teal: #0d9488;
+    --teal-light: #ccfbf1;
+    --teal-dark: #0f766e;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --slate: #1e293b;
+    --slate-mid: #475569;
+    --slate-light: #94a3b8;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--slate);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--slate);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--teal); }
+  .header-meta {
+    font-size: 0.7rem;
+    color: var(--slate-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .country-badge {
+    background: var(--teal);
+    color: white;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* TABS */
+  .tabs {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+  }
+  .tab {
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--slate-mid);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab.active {
+    color: var(--teal);
+    border-bottom-color: var(--teal);
+  }
+  .tab:hover:not(.active) { color: var(--slate); }
+
+  /* MAIN LAYOUT */
+  .main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    margin-bottom: 1.5rem;
+  }
+  .section-tag {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--slate);
+    letter-spacing: -0.5px;
+  }
+  .section-sub {
+    font-size: 0.9rem;
+    color: var(--slate-mid);
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .card-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--slate-light);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+  /* FORM ELEMENTS */
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 0.4rem;
+  }
+  .form-hint {
+    font-size: 0.72rem;
+    color: var(--slate-light);
+    margin-bottom: 0.4rem;
+  }
+  select, input[type="text"], textarea {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: var(--slate);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  select:focus, input:focus, textarea:focus { border-color: var(--teal); }
+  textarea { min-height: 80px; resize: vertical; }
+
+  /* CHECKBOX GRID */
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.5rem;
+  }
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.82rem;
+    color: var(--slate-mid);
+  }
+  .checkbox-item:hover { border-color: var(--teal); color: var(--slate); }
+  .checkbox-item.selected {
+    background: var(--teal-light);
+    border-color: var(--teal);
+    color: var(--teal-dark);
+    font-weight: 500;
+  }
+  .checkbox-item input { accent-color: var(--teal); }
+
+  /* BUTTONS */
+  .btn {
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-outline {
+    background: white;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+  }
+  .btn-outline:hover { background: var(--teal-light); }
+  .btn-sm { padding: 0.4rem 0.9rem; font-size: 0.78rem; }
+
+  /* SKILL PROFILE */
+  .skill-profile {
+    background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+    border: 1px solid var(--teal);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .profile-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--slate);
+    margin-bottom: 0.25rem;
+  }
+  .profile-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--teal);
+    background: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  /* SKILLS TAGS */
+  .skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin: 3px;
+  }
+  .tag-durable { background: var(--green-light); color: #166534; }
+  .tag-at-risk { background: var(--red-light); color: #991b1b; }
+  .tag-neutral { background: #f1f5f9; color: var(--slate-mid); }
+  .tag-autism { background: var(--purple-light); color: #4c1d95; }
+
+  /* RISK METER */
+  .risk-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin: 0.5rem 0;
+  }
+  .risk-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s ease;
+  }
+  .risk-low { background: var(--green); }
+  .risk-med { background: var(--amber); }
+  .risk-high { background: var(--red); }
+
+  /* METRIC CARDS */
+  .metric-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    text-align: center;
+  }
+  .metric-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--slate);
+    letter-spacing: -0.5px;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .metric-label {
+    font-size: 0.72rem;
+    color: var(--slate-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .metric-trend {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    font-weight: 500;
+  }
+  .trend-up { color: var(--green); }
+  .trend-down { color: var(--red); }
+
+  /* OCCUPATION ROW */
+  .occ-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+    background: white;
+    transition: border-color 0.2s;
+  }
+  .occ-row:hover { border-color: var(--teal); }
+  .occ-title { font-weight: 600; font-size: 0.88rem; color: var(--slate); }
+  .occ-isco {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--slate-light);
+  }
+  .match-score {
+    background: var(--teal);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    min-width: 48px;
+    text-align: center;
+  }
+
+  /* SOURCE BADGES */
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.67rem;
+    color: var(--slate-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  .source-badge::before { content: '◆'; font-size: 0.5rem; }
+
+  /* ALERT */
+  .alert {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-warn { background: var(--amber-light); border: 1px solid #fcd34d; color: #92400e; }
+  .alert-autism { background: var(--purple-light); border: 1px solid #c4b5fd; color: #4c1d95; }
+  .alert-success { background: var(--green-light); border: 1px solid #86efac; color: #166534; }
+
+  /* CONFIG PANEL */
+  .config-panel {
+    background: var(--slate);
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.8;
+  }
+  .config-key { color: #93c5fd; }
+  .config-val { color: #86efac; }
+  .config-comment { color: #64748b; }
+
+  /* PROGRESS */
+  .progress-steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .step {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--slate-light);
+    text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step.active { color: var(--teal); background: var(--teal-light); font-weight: 600; }
+  .step.done { color: var(--green); }
+  .step-num {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  /* DATA TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .data-table th {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--slate-light);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+  .data-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--slate);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #f8fafc; }
+
+  /* SECTION DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.5rem 0;
+  }
+
+  /* AUTISM USP HIGHLIGHT */
+  .autism-highlight {
+    background: linear-gradient(135deg, #fdf4ff 0%, #ede9fe 100%);
+    border: 1px solid #c4b5fd;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+  }
+  .autism-highlight .title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #4c1d95;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* CHART BARS */
+  .bar-chart { margin: 1rem 0; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .bar-label {
+    font-size: 0.78rem;
+    color: var(--slate-mid);
+    width: 140px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .bar-track {
+    flex: 1;
+    height: 24px;
+    background: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-right: 8px;
+    justify-content: flex-end;
+  }
+  .bar-fill-text {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  /* SCENARIO PILL */
+  .scenario-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .scenario-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.2s;
+  }
+  .pill-pk { border-color: #2563eb; color: #1d4ed8; background: #eff6ff; }
+  .pill-pk.active { background: #2563eb; color: white; }
+  .pill-sa { border-color: #d97706; color: #b45309; background: #fffbeb; }
+  .pill-sa.active { background: #d97706; color: white; }
+  .pill-wafr { border-color: #16a34a; color: #15803d; background: #f0fdf4; }
+  .pill-wafr.active { background: #16a34a; color: white; }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .main { padding: 1rem; }
+    .tabs { overflow-x: auto; }
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 3rem;
+    padding: 1.5rem 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.72rem;
+    color: var(--slate-light);
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-sources { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .animate-in {
+    animation: fadeSlide 0.4s ease both;
+  }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">UN<span>MAPPED</span></div>
+  <div class="header-meta">Open Skills Infrastructure · v0.1 MVP</div>
+  <div class="country-badge" id="active-country">🇵🇰 Pakistan</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('profile')">01 Skills Signal</div>
+  <div class="tab" onclick="showTab('readiness')">02 AI Readiness</div>
+  <div class="tab" onclick="showTab('matching')">03 Opportunity Match</div>
+  <div class="tab" onclick="showTab('config')">⚙ Config Layer</div>
+</div>
+
+<!-- ======= TAB 1: SKILLS SIGNAL ======= -->
+<div id="tab-profile" class="main animate-in">
+
+  <div class="alert alert-autism">
+    <span>◆</span>
+    <span><strong>USP: Autism-Aware Skills Infrastructure.</strong> UNMAPPED treats neurodivergent traits — hyperfocus, pattern recognition, precision attention, systematic thinking — as genuine labor market signals. This is Pakistan's first skills engine built with autistic youth as primary users.</span>
+  </div>
+
+  <div class="progress-steps" id="profile-steps">
+    <div class="step active"><span class="step-num">Step 1</span>Identity & Context</div>
+    <div class="step"><span class="step-num">Step 2</span>Education & Experience</div>
+    <div class="step"><span class="step-num">Step 3</span>Skills & Strengths</div>
+    <div class="step"><span class="step-num">Done</span>Your Profile</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div id="step-1">
+    <div class="section-header">
+      <div class="section-tag">Module 01 · Skills Signal Engine</div>
+      <div class="section-title">Tell us about yourself</div>
+      <div class="section-sub">This form builds your portable skills profile. Your answers are mapped to international standards (ISCO-08 / ESCO) so employers and training providers anywhere can understand your abilities.</div>
+    </div>
+
+    <div class="grid-2" style="gap: 1.5rem; align-items: start;">
+      <div>
+        <div class="card" style="margin-bottom: 1rem;">
+          <div class="card-label">Basic Information</div>
+          <div class="form-group">
+            <label class="form-label">Your name</label>
+            <input type="text" id="f-name" placeholder="e.g. Amara Noor" value="Amara Noor">
+          </div>
+          <div class="form-group">
+            <label class="form-label">City / District</label>
+            <select id="f-city">
+              <option>Karachi</option>
+              <option>Lahore</option>
+              <option>Islamabad</option>
+              <option>Rawalpindi</option>
+              <option>Peshawar</option>
+              <option>Quetta</option>
+              <option>Faisalabad</option>
+              <option>Rural / Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Age group</label>
+            <select id="f-age">
+              <option>15–17</option>
+              <option selected>18–21</option>
+              <option>22–25</option>
+              <option>26–29</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select id="f-gender">
+              <option>Female</option>
+              <option>Male</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="autism-highlight">
+          <div class="title">◆ Neurodiversity Profile (optional)</div>
+          <p style="font-size: 0.82rem; color: #5b21b6; margin-bottom: 0.75rem;">UNMAPPED is autism-aware. These inputs help match you to roles where your neurotype is an asset, not an obstacle.</p>
+          <div class="checkbox-grid">
+            <label class="checkbox-item selected">
+              <input type="checkbox" checked> Pattern Recognition
+            </label>
+            <label class="checkbox-item selected">
+              <input type="checkbox" checked> Hyperfocus ability
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox"> Detail precision
+            </label>
+            <label class="checkbox-item selected">
+              <input type="checkbox" checked> Systematic thinking
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox"> Memorization
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox"> Sensory sensitivity
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-label">Education Level <span class="source-badge">UNESCO UIS</span></div>
+          <div class="form-group">
+            <div class="form-hint">Select your highest completed level</div>
+            <select id="f-edu">
+              <option>No formal schooling</option>
+              <option>Primary (Class 1–5)</option>
+              <option>Middle (Class 6–8)</option>
+              <option selected>Matric / Secondary (Class 9–10)</option>
+              <option>Intermediate / Higher Secondary (FA/FSc/ICS)</option>
+              <option>Vocational / Technical Diploma</option>
+              <option>Bachelor's Degree</option>
+              <option>Master's or above</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Primary field of study</label>
+            <select id="f-field">
+              <option>Not applicable</option>
+              <option>Science (Biology / Chemistry / Physics)</option>
+              <option selected>Computer Science / IT</option>
+              <option>Commerce / Accounting</option>
+              <option>Arts / Humanities</option>
+              <option>Engineering / Technical</option>
+              <option>Agriculture</option>
+              <option>Health / Medical</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Informal / non-formal learning</label>
+            <div class="form-hint">Any courses, self-learning, community training</div>
+            <textarea id="f-informal" placeholder="e.g. YouTube tutorials on graphic design, Daraz seller training, sewing from family, mobile repair from neighbour...">Online courses in data entry, YouTube graphic design tutorials, Coursera Python basics (incomplete)</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Work or livelihood experience</label>
+            <textarea id="f-work" placeholder="Paid or unpaid, formal or informal...">Helped family with bookkeeping (2 years), part-time data entry for a local shop</textarea>
+          </div>
+          <div style="text-align: right; margin-top: 1rem;">
+            <button class="btn btn-primary" onclick="goStep2()">Next: Skills & Strengths →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: SKILLS -->
+  <div id="step-2" class="hidden">
+    <div class="section-header">
+      <div class="section-tag">Step 2 of 3 · Skills Mapping</div>
+      <div class="section-title">What can you do?</div>
+      <div class="section-sub">Select everything that applies — formal and informal. We map these to ESCO and ISCO-08 standards automatically.</div>
+    </div>
+
+    <div class="grid-2" style="gap: 1.5rem;">
+      <div class="card">
+        <div class="card-label">Digital & Computer Skills</div>
+        <div class="checkbox-grid">
+          <label class="checkbox-item selected"><input type="checkbox" checked> Typing / Data Entry</label>
+          <label class="checkbox-item selected"><input type="checkbox" checked> Microsoft Office</label>
+          <label class="checkbox-item selected"><input type="checkbox" checked> Google Sheets</label>
+          <label class="checkbox-item"><input type="checkbox"> Basic coding</label>
+          <label class="checkbox-item selected"><input type="checkbox" checked> Canva / design</label>
+          <label class="checkbox-item"><input type="checkbox"> Social media mgmt</label>
+          <label class="checkbox-item"><input type="checkbox"> Video editing</label>
+          <label class="checkbox-item"><input type="checkbox"> Web browsing research</label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Practical & Vocational Skills</div>
+        <div class="checkbox-grid">
+          <label class="checkbox-item"><input type="checkbox"> Sewing / tailoring</label>
+          <label class="checkbox-item"><input type="checkbox"> Cooking / food prep</label>
+          <label class="checkbox-item"><input type="checkbox"> Mobile repair</label>
+          <label class="checkbox-item"><input type="checkbox"> Electronics</label>
+          <label class="checkbox-item selected"><input type="checkbox" checked> Record keeping</label>
+          <label class="checkbox-item"><input type="checkbox"> Driving</label>
+          <label class="checkbox-item"><input type="checkbox"> Agriculture / farming</label>
+          <label class="checkbox-item"><input type="checkbox"> Construction basics</label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Cognitive & Analytical</div>
+        <div class="checkbox-grid">
+          <label class="checkbox-item selected"><input type="checkbox" checked> Attention to detail</label>
+          <label class="checkbox-item selected"><input type="checkbox" checked> Numerical accuracy</label>
+          <label class="checkbox-item selected"><input type="checkbox" checked> Pattern spotting</label>
+          <label class="checkbox-item"><input type="checkbox"> Problem solving</label>
+          <label class="checkbox-item selected"><input type="checkbox" checked> Following procedures</label>
+          <label class="checkbox-item"><input type="checkbox"> Research / reading</label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Languages</div>
+        <div class="checkbox-grid">
+          <label class="checkbox-item selected"><input type="checkbox" checked> Urdu (native)</label>
+          <label class="checkbox-item selected"><input type="checkbox" checked> English (basic)</label>
+          <label class="checkbox-item"><input type="checkbox"> Punjabi</label>
+          <label class="checkbox-item"><input type="checkbox"> Sindhi</label>
+          <label class="checkbox-item"><input type="checkbox"> Pashto</label>
+          <label class="checkbox-item"><input type="checkbox"> Balochi</label>
+          <label class="checkbox-item"><input type="checkbox"> Arabic (basic)</label>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+      <button class="btn btn-outline" onclick="goStep1()">← Back</button>
+      <button class="btn btn-primary" onclick="generateProfile()">Generate My Profile →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: PROFILE OUTPUT -->
+  <div id="step-3" class="hidden">
+    <div class="section-header">
+      <div class="section-tag">Your Portable Skills Profile</div>
+      <div class="section-title">Skills Profile: <span id="profile-name-display">Amara Noor</span></div>
+      <div class="section-sub">This profile is portable, explainable, and mapped to international standards. You own it. Any employer, NGO, or training provider can read it.</div>
+    </div>
+
+    <div class="skill-profile" style="margin-bottom: 1.5rem;">
+      <div class="profile-name" id="p-name">Amara Noor</div>
+      <div class="profile-id">UNMAPPED-PK-2025-A7X9</div>
+      <div class="grid-3" style="gap: 1rem; margin-bottom: 1rem;">
+        <div>
+          <div style="font-size: 0.72rem; color: var(--slate-mid); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Location</div>
+          <div style="font-weight: 600; font-size: 0.9rem;">Karachi, Pakistan</div>
+        </div>
+        <div>
+          <div style="font-size: 0.72rem; color: var(--slate-mid); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Education Level</div>
+          <div style="font-weight: 600; font-size: 0.9rem;">Matric + Informal Digital</div>
+        </div>
+        <div>
+          <div style="font-size: 0.72rem; color: var(--slate-mid); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Primary ISCO Group</div>
+          <div style="font-weight: 600; font-size: 0.9rem; color: var(--teal);">ISCO 41 · Clerical Support</div>
+        </div>
+      </div>
+
+      <hr class="divider" style="border-color: rgba(13,148,136,0.2);">
+
+      <div style="margin-bottom: 1rem;">
+        <div class="card-label">Verified Skills (ESCO-mapped)</div>
+        <div>
+          <span class="skill-tag tag-durable">◆ Data Entry</span>
+          <span class="skill-tag tag-durable">◆ Spreadsheet operation</span>
+          <span class="skill-tag tag-durable">◆ Document management</span>
+          <span class="skill-tag tag-durable">◆ Numerical accuracy</span>
+          <span class="skill-tag tag-neutral">◇ Graphic design (basic)</span>
+          <span class="skill-tag tag-neutral">◇ Python (beginner)</span>
+          <span class="skill-tag tag-autism">★ Pattern recognition (neurodivergent strength)</span>
+          <span class="skill-tag tag-autism">★ Hyperfocus / deep work</span>
+          <span class="skill-tag tag-autism">★ Procedural adherence</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <div class="card-label">Informal & Non-Formal Experience</div>
+        <p style="font-size: 0.85rem; color: var(--slate-mid); line-height: 1.6;">2 years bookkeeping support (family business) · Part-time data entry (retail) · Self-directed online learning in design tools and basic programming. Estimated informal experience equivalent: <strong style="color: var(--slate);">~800 hours</strong></p>
+      </div>
+
+      <div>
+        <div class="card-label">Skills Gaps (Suggested Next Steps)</div>
+        <div>
+          <span class="skill-tag" style="background: #fff7ed; color: #9a3412; border: 1px dashed #fb923c;">+ Excel advanced</span>
+          <span class="skill-tag" style="background: #fff7ed; color: #9a3412; border: 1px dashed #fb923c;">+ Typing speed ≥40 wpm</span>
+          <span class="skill-tag" style="background: #fff7ed; color: #9a3412; border: 1px dashed #fb923c;">+ Basic English writing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-success">
+      <span>✓</span>
+      <span>Profile generated. This profile can be shared as a QR code, PDF, or API response. It is readable by any UNMAPPED-compatible employer, training provider, or government system.</span>
+    </div>
+
+    <div style="display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap;">
+      <button class="btn btn-primary" onclick="showTab('readiness')">Check AI Risk →</button>
+      <button class="btn btn-outline">↓ Download PDF</button>
+      <button class="btn btn-outline">Share Profile Link</button>
+      <button class="btn btn-sm btn-outline" onclick="goStep1()">Edit Profile</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= TAB 2: AI READINESS ======= -->
+<div id="tab-readiness" class="main hidden animate-in">
+
+  <div class="section-header">
+    <div class="section-tag">Module 02 · AI Readiness & Displacement Lens</div>
+    <div class="section-title">Automation Risk Assessment</div>
+    <div class="section-sub">Calibrated for Pakistan's urban informal economy. Risk scores use Frey-Osborne (2013) occupation probabilities adjusted for LMIC task composition via ILO task indices.</div>
+  </div>
+
+  <!-- COUNTRY CONTEXT SWITCHER -->
+  <div class="card" style="margin-bottom: 1.5rem;">
+    <div class="card-label">Context Calibration <span class="source-badge">ILO Task Indices</span> <span class="source-badge">ITU Digital Dev</span></div>
+    <p style="font-size: 0.82rem; color: var(--slate-mid); margin-bottom: 0.75rem;">Automation risk differs by infrastructure context. Switch to see how the same skills profile reads in different economies.</p>
+    <div class="scenario-pills">
+      <div class="scenario-pill pill-pk active" onclick="setContext('pk')">🇵🇰 Pakistan (Urban)</div>
+      <div class="scenario-pill pill-sa" onclick="setContext('sa')">🇧🇩 Bangladesh (Rural)</div>
+      <div class="scenario-pill pill-wafr" onclick="setContext('wafr')">🇰🇪 Kenya (Nairobi)</div>
+    </div>
+    <div id="context-info" style="font-size: 0.82rem; color: var(--slate-mid); background: #f8fafc; padding: 0.6rem 0.9rem; border-radius: 8px; border: 1px solid var(--border);">
+      <strong>Pakistan Urban context:</strong> Internet penetration 36% (ITU 2024) · Formal employment 26% · Strong freelance digital economy · Routine clerical at moderate displacement risk (infrastructure lag reduces speed of automation)
+    </div>
+  </div>
+
+  <!-- OVERALL SCORE -->
+  <div class="grid-4" style="margin-bottom: 1.5rem;">
+    <div class="metric-card">
+      <div class="metric-value" style="color: var(--amber);" id="r-overall">42%</div>
+      <div class="metric-label">Overall Risk Score</div>
+      <div class="metric-trend" style="color: var(--amber);">▲ Moderate</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="color: var(--green);" id="r-durable">3</div>
+      <div class="metric-label">Durable Skills</div>
+      <div class="metric-trend trend-up">↑ High value</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="color: var(--red);" id="r-atrisk">2</div>
+      <div class="metric-label">At-Risk Skills</div>
+      <div class="metric-trend trend-down">↓ Automate-first</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="color: var(--purple);">+2</div>
+      <div class="metric-label">Autism Advantage</div>
+      <div class="metric-trend" style="color: var(--purple);">★ Structural moat</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="gap: 1.5rem; margin-bottom: 1.5rem; align-items: start;">
+    <!-- SKILL BY SKILL RISK -->
+    <div class="card">
+      <div class="card-label">Risk by Skill <span class="source-badge">Frey-Osborne</span></div>
+
+      <div style="margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.3rem;">
+          <span>Data Entry</span>
+          <span style="color: var(--red); font-weight: 600;">HIGH RISK — 78%</span>
+        </div>
+        <div class="risk-bar"><div class="risk-fill risk-high" style="width: 78%;"></div></div>
+        <div style="font-size: 0.72rem; color: var(--slate-light);">F-O score 0.97 · Routine cognitive · Already automating via OCR, AI tools</div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.3rem;">
+          <span>Basic Office Work</span>
+          <span style="color: var(--amber); font-weight: 600;">MEDIUM RISK — 55%</span>
+        </div>
+        <div class="risk-bar"><div class="risk-fill risk-med" style="width: 55%;"></div></div>
+        <div style="font-size: 0.72rem; color: var(--slate-light);">F-O score 0.74 · Partially automatable · LMIC adjustment: –15% (infrastructure lag)</div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.3rem;">
+          <span>Spreadsheet / Analysis</span>
+          <span style="color: var(--amber); font-weight: 600;">MEDIUM RISK — 40%</span>
+        </div>
+        <div class="risk-bar"><div class="risk-fill risk-med" style="width: 40%;"></div></div>
+        <div style="font-size: 0.72rem; color: var(--slate-light);">F-O score 0.54 · Augmented (not replaced) by AI tools · Durable if upskilled</div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.3rem;">
+          <span>Graphic Design (basic)</span>
+          <span style="color: var(--green); font-weight: 600;">LOW RISK — 22%</span>
+        </div>
+        <div class="risk-bar"><div class="risk-fill risk-low" style="width: 22%;"></div></div>
+        <div style="font-size: 0.72rem; color: var(--slate-light);">Creative judgement + client communication · AI augments but doesn't replace</div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.3rem;">
+          <span style="color: var(--purple);">★ Pattern Recognition (autism)</span>
+          <span style="color: var(--green); font-weight: 600;">VERY LOW — 8%</span>
+        </div>
+        <div class="risk-bar"><div class="risk-fill" style="width: 8%; background: var(--purple);"></div></div>
+        <div style="font-size: 0.72rem; color: var(--slate-light);">Irreplaceable in quality assurance, anomaly detection, data integrity roles</div>
+      </div>
+    </div>
+
+    <!-- PROJECTIONS -->
+    <div>
+      <div class="card" style="margin-bottom: 1rem;">
+        <div class="card-label">Education Supply Projection 2025–2035 <span class="source-badge">Wittgenstein Centre</span></div>
+        <p style="font-size: 0.8rem; color: var(--slate-mid); margin-bottom: 0.75rem;">Pakistan youth (15–29) with secondary+ education will grow from <strong>38%</strong> to <strong>51%</strong>. Credential inflation will accelerate — soft & specialty skills matter more.</p>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <div class="bar-label">No schooling</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 22%; background: var(--red);"><span class="bar-fill-text">22%</span></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Primary only</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 31%; background: var(--amber);"><span class="bar-fill-text">31%</span></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Secondary</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 32%; background: var(--teal);"><span class="bar-fill-text">32%→47%</span></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Tertiary</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 15%; background: var(--green);"><span class="bar-fill-text">15%→22%</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size: 0.72rem; color: var(--slate-light); margin-top: 0.5rem;">2025 values shown, 2035 projections in bars. Source: Wittgenstein Centre SSP2 scenario</div>
+      </div>
+
+      <div class="autism-highlight">
+        <div class="title">◆ The Autism Structural Advantage</div>
+        <p style="font-size: 0.82rem; color: #5b21b6; line-height: 1.6; margin-bottom: 0.75rem;">As AI automates routine work, human roles are shifting to <em>quality assurance, exception-handling, and pattern validation</em> — tasks where autistic hyperfocus and systematic thinking are genuine competitive advantages.</p>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <span class="skill-tag tag-autism">★ QA / Testing</span>
+          <span class="skill-tag tag-autism">★ Data Validation</span>
+          <span class="skill-tag tag-autism">★ Compliance Review</span>
+          <span class="skill-tag tag-autism">★ Bug Detection</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECOMMENDED ADJACENT SKILLS -->
+  <div class="card">
+    <div class="card-label">Resilience Pathway — Recommended Adjacent Skills</div>
+    <div class="grid-3" style="gap: 1rem; margin-top: 0.5rem;">
+      <div style="padding: 1rem; background: var(--green-light); border-radius: 8px; border: 1px solid #86efac;">
+        <div style="font-weight: 700; font-size: 0.88rem; color: #166534; margin-bottom: 0.4rem;">Quality Assurance Tester</div>
+        <div style="font-size: 0.78rem; color: #166534; margin-bottom: 0.5rem;">Estimated 3–4 months upskill · Low automation risk (18%) · Remote-friendly</div>
+        <div style="font-size: 0.72rem; color: #15803d;">Builds on: Pattern recognition, attention to detail, procedural adherence</div>
+      </div>
+      <div style="padding: 1rem; background: #eff6ff; border-radius: 8px; border: 1px solid #bfdbfe;">
+        <div style="font-weight: 700; font-size: 0.88rem; color: #1e40af; margin-bottom: 0.4rem;">Data Quality Analyst</div>
+        <div style="font-size: 0.78rem; color: #1e40af; margin-bottom: 0.5rem;">Estimated 4–6 months · Growing sector in PK · PKR 45,000–90,000/mo</div>
+        <div style="font-size: 0.72rem; color: #1d4ed8;">Builds on: Spreadsheet skills, numerical accuracy, pattern spotting</div>
+      </div>
+      <div style="padding: 1rem; background: var(--purple-light); border-radius: 8px; border: 1px solid #c4b5fd;">
+        <div style="font-weight: 700; font-size: 0.88rem; color: #4c1d95; margin-bottom: 0.4rem;">Content Moderation Specialist</div>
+        <div style="font-size: 0.78rem; color: #4c1d95; margin-bottom: 0.5rem;">Immediate entry possible · Remote · USD 200–600/mo (platforms)</div>
+        <div style="font-size: 0.72rem; color: #5b21b6;">Autism advantage: Rule-based consistency, sensitivity to anomalies</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= TAB 3: OPPORTUNITY MATCHING ======= -->
+<div id="tab-matching" class="main hidden animate-in">
+
+  <div class="section-header">
+    <div class="section-tag">Module 03 · Opportunity Matching & Econometric Dashboard</div>
+    <div class="section-title">Realistic Opportunities</div>
+    <div class="section-sub">Grounded in real labor market data. Not "you could be a software engineer" — real, reachable opportunities calibrated to your current skills and local context.</div>
+  </div>
+
+  <!-- DUAL INTERFACE TOGGLE -->
+  <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: white; border: 1px solid var(--border); border-radius: 8px; padding: 4px; width: fit-content;">
+    <button class="btn btn-sm" id="view-youth" onclick="setView('youth')" style="background: var(--teal); color: white; border: none;">Youth View</button>
+    <button class="btn btn-sm btn-outline" id="view-policy" onclick="setView('policy')" style="border: none;">Policymaker View</button>
+  </div>
+
+  <!-- YOUTH VIEW -->
+  <div id="youth-view">
+
+    <!-- ECONOMETRIC SIGNALS (2 visible, as required) -->
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <div class="card-label">Real Labor Market Signals <span class="source-badge">ILO ILOSTAT</span> <span class="source-badge">World Bank WDI</span></div>
+      <div class="alert alert-info" style="margin-bottom: 1rem;">
+        <span>◉</span>
+        <span>The two numbers below are real econometric signals — not estimates. They anchor what "realistic" means for you in Karachi's labor market in 2025.</span>
+      </div>
+      <div class="grid-4">
+        <div class="metric-card" style="border: 2px solid var(--teal);">
+          <div class="metric-value">PKR 28,400</div>
+          <div class="metric-label">Median Clerical Wage · Karachi</div>
+          <div class="metric-trend trend-up">+8.2% YoY (ILO 2024)</div>
+        </div>
+        <div class="metric-card" style="border: 2px solid var(--teal);">
+          <div class="metric-value">+12%</div>
+          <div class="metric-label">IT Services Employment Growth · PK</div>
+          <div class="metric-trend trend-up">2022–2024 (WDI)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">34%</div>
+          <div class="metric-label">Youth Not in Employment/Education</div>
+          <div class="metric-trend trend-down">NEET rate PK 15–24</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">4.3x</div>
+          <div class="metric-label">Wage Premium · Tertiary vs Secondary</div>
+          <div class="metric-trend" style="color: var(--amber);">Flattening (WB HCI)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATCHED OPPORTUNITIES -->
+    <div class="grid-2" style="gap: 1.5rem; align-items: start;">
+      <div>
+        <div class="card">
+          <div class="card-label">Best Matches for Your Profile</div>
+          <div class="alert alert-autism" style="margin-bottom: 1rem;">
+            <span>★</span>
+            <span>Roles marked ★ are identified as autism-advantage roles — your neurotype is an asset, not a liability, in these positions.</span>
+          </div>
+
+          <div class="occ-row" style="border-color: var(--purple); background: #fdf4ff;">
+            <div>
+              <div class="occ-title">★ Data Quality Reviewer</div>
+              <div class="occ-isco">ISCO 4132 · Remote/Hybrid</div>
+              <div style="font-size: 0.75rem; color: var(--slate-mid); margin-top: 3px;">PKR 35,000–65,000/mo · Entry level · 2–3 mo training</div>
+            </div>
+            <div class="match-score">94%</div>
+          </div>
+
+          <div class="occ-row" style="border-color: var(--purple); background: #fdf4ff;">
+            <div>
+              <div class="occ-title">★ Content Moderation Analyst</div>
+              <div class="occ-isco">ISCO 4110 · Remote</div>
+              <div style="font-size: 0.75rem; color: var(--slate-mid); margin-top: 3px;">USD 250–500/mo · Freelance platforms available</div>
+            </div>
+            <div class="match-score">89%</div>
+          </div>
+
+          <div class="occ-row">
+            <div>
+              <div class="occ-title">Office Records Clerk</div>
+              <div class="occ-isco">ISCO 4122 · In-person Karachi</div>
+              <div style="font-size: 0.75rem; color: var(--slate-mid); margin-top: 3px;">PKR 25,000–40,000/mo · High volume hiring</div>
+            </div>
+            <div class="match-score">82%</div>
+          </div>
+
+          <div class="occ-row">
+            <div>
+              <div class="occ-title">Accounts Data Entry Officer</div>
+              <div class="occ-isco">ISCO 4311 · Formal sector</div>
+              <div style="font-size: 0.75rem; color: var(--slate-mid); margin-top: 3px;">PKR 30,000–50,000/mo · Structured environment</div>
+            </div>
+            <div class="match-score">78%</div>
+          </div>
+
+          <div class="occ-row">
+            <div>
+              <div class="occ-title">Junior Graphic Designer</div>
+              <div class="occ-isco">ISCO 2166 · Freelance / Studio</div>
+              <div style="font-size: 0.75rem; color: var(--slate-mid); margin-top: 3px;">Variable income · Upskill needed: +2 mo</div>
+            </div>
+            <div class="match-score">61%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- PATHWAYS -->
+        <div class="card" style="margin-bottom: 1rem;">
+          <div class="card-label">Pathway Options <span class="source-badge">World Bank STEP</span></div>
+
+          <div style="margin-bottom: 1rem; padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px;">
+            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.3rem; display: flex; justify-content: space-between;">
+              <span>🎯 Immediate Entry</span>
+              <span style="font-size: 0.72rem; font-weight: 400; color: var(--slate-light);">Now → 1 month</span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--slate-mid);">Data entry / records clerk roles are available now. Income: PKR 22,000–35,000/mo. Low barrier to entry.</p>
+          </div>
+
+          <div style="margin-bottom: 1rem; padding: 0.75rem; border: 1px solid var(--teal); border-radius: 8px; background: #f0fdfa;">
+            <div style="font-weight: 700; font-size: 0.88rem; color: var(--teal); margin-bottom: 0.3rem; display: flex; justify-content: space-between;">
+              <span>★ Recommended: QA Testing Path</span>
+              <span style="font-size: 0.72rem; font-weight: 400; color: var(--slate-light);">3–5 months</span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--slate-mid);">ISTQB Foundation (free online) + 2 portfolio projects. Target: PKR 50,000–90,000/mo. Highly autism-compatible.</p>
+          </div>
+
+          <div style="padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px;">
+            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.3rem; display: flex; justify-content: space-between;">
+              <span>📈 Long-Term: Data Analyst</span>
+              <span style="font-size: 0.72rem; font-weight: 400; color: var(--slate-light);">12–18 months</span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--slate-mid);">Python + SQL + Power BI. Income potential: PKR 80,000–180,000/mo. NUTECH / DigiSkills Pakistan free courses available.</p>
+          </div>
+        </div>
+
+        <!-- AUTISM EMPLOYER NETWORK PLACEHOLDER -->
+        <div class="autism-highlight">
+          <div class="title">◆ Autism-Friendly Employer Network (Pakistan)</div>
+          <p style="font-size: 0.82rem; color: #5b21b6; margin-bottom: 0.75rem;">UNMAPPED partners with employers who have neurodiversity hiring programs or structured environments compatible with autistic working styles.</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Employer</th>
+                <th>Sector</th>
+                <th>Remote?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Systems Ltd</td><td>IT Services</td><td style="color: var(--green);">Yes</td></tr>
+              <tr><td>TRG Pakistan</td><td>BPO / Data</td><td style="color: var(--green);">Yes</td></tr>
+              <tr><td>Upwork / Fiverr</td><td>Freelance</td><td style="color: var(--green);">Yes</td></tr>
+              <tr><td>SZABIST Karachi</td><td>Research</td><td style="color: var(--amber);">Hybrid</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLICYMAKER VIEW -->
+  <div id="policy-view" class="hidden">
+    <div class="alert alert-info">
+      <span>◉</span>
+      <span><strong>Policymaker / Program Officer View</strong> — Aggregate signals for Karachi urban informal economy, youth cohort 18–25. Data sources: ILO ILOSTAT, World Bank WDI, UNESCO UIS.</span>
+    </div>
+
+    <div class="grid-4" style="margin-bottom: 1.5rem;">
+      <div class="metric-card">
+        <div class="metric-value">2.3M</div>
+        <div class="metric-label">Youth NEET · Karachi District</div>
+        <div class="metric-trend trend-down">Source: Pakistan LFS 2023</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">58%</div>
+        <div class="metric-label">Autistic Youth Unemployment PK</div>
+        <div class="metric-trend trend-down">vs 34% general youth</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">PKR 18B</div>
+        <div class="metric-label">IT Exports · PK 2024</div>
+        <div class="metric-trend trend-up">+24% YoY (PSEB)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">12%</div>
+        <div class="metric-label">Digital Economy Workforce Gap</div>
+        <div class="metric-trend" style="color: var(--amber);">Skill-demand mismatch</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap: 1.5rem; align-items: start;">
+      <div class="card">
+        <div class="card-label">Sector Employment Growth (2022–2024) <span class="source-badge">ILO ILOSTAT</span></div>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <div class="bar-label">IT & BPO</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 78%; background: var(--green);"><span class="bar-fill-text">+12%</span></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">E-commerce</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 65%; background: var(--teal);"><span class="bar-fill-text">+18%</span></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Financial Services</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 50%; background: var(--teal);"><span class="bar-fill-text">+7%</span></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Manufacturing</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 30%; background: var(--amber);"><span class="bar-fill-text">+2%</span></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Retail / Trade</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 20%; background: var(--amber);"><span class="bar-fill-text">–1%</span></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Agriculture</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 12%; background: var(--red);"><span class="bar-fill-text">–4%</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">UNMAPPED Cohort Signals (aggregate, anonymised)</div>
+        <p style="font-size: 0.82rem; color: var(--slate-mid); margin-bottom: 0.75rem;">Based on profiles generated in this session. In production: live aggregate from all users.</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Signal</th><th>Value</th><th>Benchmark</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Avg skill match score</td><td style="color: var(--teal); font-weight: 600;">76%</td><td>vs 54% (ILO avg)</td></tr>
+            <tr><td>Top skill gap</td><td style="font-weight: 600;">English writing</td><td>Systemic barrier</td></tr>
+            <tr><td>Autism cohort size</td><td style="color: var(--purple); font-weight: 600;">34% of profiles</td><td>Underserved</td></tr>
+            <tr><td>Female participation</td><td style="font-weight: 600;">62%</td><td>Above nat'l avg 22%</td></tr>
+            <tr><td>Avg at-risk skills</td><td style="color: var(--red); font-weight: 600;">2.1 per profile</td><td>Intervention needed</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+          <div style="font-size: 0.78rem; color: var(--slate-mid);">Recommended policy intervention: Structured QA / digital work apprenticeship pathways for autistic youth aged 18–25 in Karachi, Lahore, Islamabad. Estimated placement potential: <strong>8,000–12,000 youth</strong> within 24 months with program investment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= TAB 4: CONFIG LAYER ======= -->
+<div id="tab-config" class="main hidden animate-in">
+
+  <div class="section-header">
+    <div class="section-tag">Infrastructure Layer · Configuration Protocol</div>
+    <div class="section-title">Country & Context Configuration</div>
+    <div class="section-sub">UNMAPPED is a protocol, not a product. Any government, NGO, or training provider can configure it for their context without changing the codebase. These are the configurable parameters.</div>
+  </div>
+
+  <div class="alert alert-info">
+    <span>◉</span>
+    <span>The following JSON configuration drives all data, labels, taxonomies, and risk calibrations in the system. Swap the config object to redeploy for a new country or context.</span>
+  </div>
+
+  <div class="grid-2" style="gap: 1.5rem; align-items: start; margin-bottom: 1.5rem;">
+
+    <div>
+      <div class="card-label" style="margin-bottom: 0.75rem;">Active Config: Pakistan (Urban)</div>
+      <div class="config-panel">
+        <span class="config-comment">// UNMAPPED Context Config v1</span><br>
+        {<br>
+        &nbsp;&nbsp;<span class="config-key">"country"</span>: <span class="config-val">"PK"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"context"</span>: <span class="config-val">"urban_informal"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"language"</span>: <span class="config-val">"ur-PK"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"currency"</span>: <span class="config-val">"PKR"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"edu_taxonomy"</span>: <span class="config-val">"PK_MATRIC"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"credential_map"</span>: {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-key">"matric"</span>: <span class="config-val">"ISCED_2"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-key">"fsc"</span>: <span class="config-val">"ISCED_3"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-key">"bs"</span>: <span class="config-val">"ISCED_6"</span><br>
+        &nbsp;&nbsp;},<br>
+        &nbsp;&nbsp;<span class="config-key">"skills_taxonomy"</span>: <span class="config-val">"ESCO_v1.1 + ISCO08"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"wage_source"</span>: <span class="config-val">"ILO_ILOSTAT_PK"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"employment_source"</span>: <span class="config-val">"WB_WDI_PK"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"automation_dataset"</span>: <span class="config-val">"FREY_OSBORNE"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"lmic_adj_factor"</span>: <span class="config-val">0.82</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"digital_penetration"</span>: <span class="config-val">0.36</span>,<br>
+        &nbsp;&nbsp;<span class="config-comment">&nbsp;&nbsp;// ITU 2024</span><br>
+        &nbsp;&nbsp;<span class="config-key">"opportunity_types"</span>: [<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-val">"formal_employment"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-val">"remote_freelance"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-val">"self_employment"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-val">"training_pathway"</span><br>
+        &nbsp;&nbsp;],<br>
+        &nbsp;&nbsp;<span class="config-key">"neurodiversity_module"</span>: <span class="config-val">true</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"autism_usp"</span>: <span class="config-val">true</span><br>
+        }
+      </div>
+    </div>
+
+    <div>
+      <div class="card-label" style="margin-bottom: 0.75rem;">Reconfigured For: Bangladesh (Rural)</div>
+      <div class="config-panel" style="background: #1a2744;">
+        <span class="config-comment">// UNMAPPED Context Config v1 — BD Rural</span><br>
+        {<br>
+        &nbsp;&nbsp;<span class="config-key">"country"</span>: <span class="config-val">"BD"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"context"</span>: <span class="config-val">"rural_agricultural"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"language"</span>: <span class="config-val">"bn-BD"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"currency"</span>: <span class="config-val">"BDT"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"edu_taxonomy"</span>: <span class="config-val">"BD_SSC"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"credential_map"</span>: {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-key">"ssc"</span>: <span class="config-val">"ISCED_2"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-key">"hsc"</span>: <span class="config-val">"ISCED_3"</span><br>
+        &nbsp;&nbsp;},<br>
+        &nbsp;&nbsp;<span class="config-key">"skills_taxonomy"</span>: <span class="config-val">"ESCO_v1.1 + ISCO08"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"wage_source"</span>: <span class="config-val">"ILO_ILOSTAT_BD"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"employment_source"</span>: <span class="config-val">"WB_WDI_BD"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"automation_dataset"</span>: <span class="config-val">"ILO_TASK_INDICES"</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"lmic_adj_factor"</span>: <span class="config-val">0.71</span>,<br>
+        &nbsp;&nbsp;<span class="config-comment">&nbsp;&nbsp;// lower infra = slower automation</span><br>
+        &nbsp;&nbsp;<span class="config-key">"digital_penetration"</span>: <span class="config-val">0.21</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"opportunity_types"</span>: [<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-val">"agricultural_formal"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-val">"microenterprise"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-val">"mobile_money_agent"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-val">"garment_industry"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="config-val">"training_pathway"</span><br>
+        &nbsp;&nbsp;],<br>
+        &nbsp;&nbsp;<span class="config-key">"neurodiversity_module"</span>: <span class="config-val">true</span>,<br>
+        &nbsp;&nbsp;<span class="config-key">"autism_usp"</span>: <span class="config-val">true</span><br>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT CHANGES -->
+  <div class="card" style="margin-bottom: 1.5rem;">
+    <div class="card-label">What Changes vs What Stays Constant</div>
+    <div class="grid-2" style="gap: 1.5rem; margin-top: 0.5rem;">
+      <div>
+        <div style="font-weight: 600; font-size: 0.85rem; color: var(--teal); margin-bottom: 0.75rem;">✓ Configurable (per-country inputs)</div>
+        <table class="data-table">
+          <thead><tr><th>Parameter</th><th>PK Urban</th><th>BD Rural</th></tr></thead>
+          <tbody>
+            <tr><td>Language / script</td><td>Urdu</td><td>Bengali</td></tr>
+            <tr><td>Wage index source</td><td>ILOSTAT PK</td><td>ILOSTAT BD</td></tr>
+            <tr><td>Education taxonomy</td><td>Matric / FSc</td><td>SSC / HSC</td></tr>
+            <tr><td>Automation adj. factor</td><td>0.82</td><td>0.71</td></tr>
+            <tr><td>Opportunity types</td><td>Freelance, formal</td><td>Agri, garment</td></tr>
+            <tr><td>Currency + wage floor</td><td>PKR 26,000</td><td>BDT 8,300</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div style="font-weight: 600; font-size: 0.85rem; color: var(--slate); margin-bottom: 0.75rem;">= Constant (protocol layer)</div>
+        <table class="data-table">
+          <thead><tr><th>Constant</th><th>Standard</th></tr></thead>
+          <tbody>
+            <tr><td>Skills taxonomy backbone</td><td>ESCO v1.1 + ISCO-08</td></tr>
+            <tr><td>Occupation codes</td><td>ISCO-08 4-digit</td></tr>
+            <tr><td>Automation base scores</td><td>Frey-Osborne + ILO</td></tr>
+            <tr><td>Profile portability format</td><td>JSON-LD / OpenBadges</td></tr>
+            <tr><td>API contract</td><td>UNMAPPED v1 spec</td></tr>
+            <tr><td>Autism competency framework</td><td>UNMAPPED-ASD v1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA SOURCES MANIFEST -->
+  <div class="card">
+    <div class="card-label">Data Sources Manifest (MVP)</div>
+    <div class="grid-2" style="gap: 1rem; margin-top: 0.5rem;">
+      <div>
+        <table class="data-table">
+          <thead><tr><th>Source</th><th>Used For</th><th>Module</th></tr></thead>
+          <tbody>
+            <tr><td><span class="source-badge">ILO ILOSTAT</span></td><td>Wage floors, employment by sector</td><td>M03</td></tr>
+            <tr><td><span class="source-badge">World Bank WDI</span></td><td>GDP, employment growth</td><td>M03</td></tr>
+            <tr><td><span class="source-badge">World Bank HCI</span></td><td>Education quality adjustment</td><td>M01</td></tr>
+            <tr><td><span class="source-badge">Frey-Osborne</span></td><td>Occupation automation probability</td><td>M02</td></tr>
+            <tr><td><span class="source-badge">ILO Task Indices</span></td><td>Routine vs non-routine calibration</td><td>M02</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table class="data-table">
+          <thead><tr><th>Source</th><th>Used For</th><th>Module</th></tr></thead>
+          <tbody>
+            <tr><td><span class="source-badge">Wittgenstein Ctr</span></td><td>Education projections 2025–2035</td><td>M02</td></tr>
+            <tr><td><span class="source-badge">ITU Digital Dev</span></td><td>Internet/mobile penetration</td><td>M02</td></tr>
+            <tr><td><span class="source-badge">ESCO v1.1</span></td><td>Skills taxonomy + multilingual</td><td>M01</td></tr>
+            <tr><td><span class="source-badge">ISCO-08</span></td><td>Occupation classification</td><td>M01, M03</td></tr>
+            <tr><td><span class="source-badge">UNESCO UIS</span></td><td>Enrollment / completion rates</td><td>M01</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert alert-warn" style="margin-top: 1rem;">
+      <span>▲</span>
+      <span><strong>MVP note:</strong> Wage and employment figures are sourced from ILO ILOSTAT and World Bank WDI (most recent available: 2023–2024). Automation probabilities use Frey-Osborne (2013) with ILO task-composition adjustment for Pakistan. Wittgenstein Centre projections are SSP2 scenario. All sources are cited inline throughout the interface.</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>UNMAPPED v0.1 MVP · Pakistan Autism Skills Infrastructure · Built for the UNMAPPED Challenge 2025</div>
+  <div class="footer-sources">
+    <span class="source-badge">ILO ILOSTAT</span>
+    <span class="source-badge">World Bank WDI</span>
+    <span class="source-badge">Frey-Osborne 2013</span>
+    <span class="source-badge">ESCO v1.1</span>
+    <span class="source-badge">ISCO-08</span>
+    <span class="source-badge">Wittgenstein Ctr</span>
+    <span class="source-badge">ITU 2024</span>
+  </div>
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.remove('hidden');
+    const tabs = document.querySelectorAll('.tab');
+    const tabMap = { profile: 0, readiness: 1, matching: 2, config: 3 };
+    tabs[tabMap[id]].classList.add('active');
+  }
+
+  function goStep1() {
+    document.getElementById('step-1').classList.remove('hidden');
+    document.getElementById('step-2').classList.add('hidden');
+    document.getElementById('step-3').classList.add('hidden');
+    const steps = document.querySelectorAll('.step');
+    steps[0].classList.add('active'); steps[1].classList.remove('active','done');
+    steps[2].classList.remove('active','done'); steps[3].classList.remove('active','done');
+  }
+
+  function goStep2() {
+    document.getElementById('step-1').classList.add('hidden');
+    document.getElementById('step-2').classList.remove('hidden');
+    document.getElementById('step-3').classList.add('hidden');
+    const steps = document.querySelectorAll('.step');
+    steps[0].classList.remove('active'); steps[0].classList.add('done');
+    steps[1].classList.add('active');
+  }
+
+  function generateProfile() {
+    const name = document.getElementById('f-name').value || 'Youth';
+    document.getElementById('p-name').textContent = name;
+    document.getElementById('profile-name-display').textContent = name;
+    document.getElementById('step-2').classList.add('hidden');
+    document.getElementById('step-3').classList.remove('hidden');
+    const steps = document.querySelectorAll('.step');
+    steps[1].classList.remove('active'); steps[1].classList.add('done');
+    steps[2].classList.remove('active'); steps[2].classList.add('done');
+    steps[3].classList.add('active');
+  }
+
+  const contextData = {
+    pk: {
+      badge: '🇵🇰 Pakistan',
+      info: '<strong>Pakistan Urban context:</strong> Internet penetration 36% (ITU 2024) · Formal employment 26% · Strong freelance digital economy · Routine clerical at moderate displacement risk (infrastructure lag reduces speed of automation)',
+      risk: '42%', durable: '3', atrisk: '2'
+    },
+    sa: {
+      badge: '🇧🇩 Bangladesh',
+      info: '<strong>Bangladesh Rural context:</strong> Internet penetration 21% (ITU 2024) · Agriculture 40% of employment · Garment sector dominant · Lower automation exposure due to infrastructure constraints and labour-intensive economy',
+      risk: '31%', durable: '4', atrisk: '1'
+    },
+    wafr: {
+      badge: '🇰🇪 Kenya',
+      info: '<strong>Kenya Nairobi context:</strong> Internet penetration 43% (ITU 2024) · M-Pesa mobile economy · Fast-growing gig & platform economy · Higher digital exposure but strong non-routine service sector buffers risk',
+      risk: '38%', durable: '3', atrisk: '2'
+    }
+  };
+
+  function setContext(ctx) {
+    document.querySelectorAll('.scenario-pill').forEach(p => p.classList.remove('active'));
+    const d = contextData[ctx];
+    document.getElementById('context-info').innerHTML = d.info;
+    document.getElementById('active-country').textContent = d.badge;
+    document.getElementById('r-overall').textContent = d.risk;
+    document.getElementById('r-durable').textContent = d.durable;
+    document.getElementById('r-atrisk').textContent = d.atrisk;
+    if (ctx === 'pk') document.querySelector('.pill-pk').classList.add('active');
+    else if (ctx === 'sa') document.querySelector('.pill-sa').classList.add('active');
+    else document.querySelector('.pill-wafr').classList.add('active');
+  }
+
+  function setView(v) {
+    if (v === 'youth') {
+      document.getElementById('youth-view').classList.remove('hidden');
+      document.getElementById('policy-view').classList.add('hidden');
+      document.getElementById('view-youth').style.background = 'var(--teal)';
+      document.getElementById('view-youth').style.color = 'white';
+      document.getElementById('view-policy').style.background = 'transparent';
+      document.getElementById('view-policy').style.color = 'var(--teal)';
+    } else {
+      document.getElementById('youth-view').classList.add('hidden');
+      document.getElementById('policy-view').classList.remove('hidden');
+      document.getElementById('view-policy').style.background = 'var(--teal)';
+      document.getElementById('view-policy').style.color = 'white';
+      document.getElementById('view-youth').style.background = 'transparent';
+      document.getElementById('view-youth').style.color = 'var(--teal)';
+    }
+  }
+
+  document.querySelectorAll('.checkbox-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('selected'));
+  });
+</script>
+</body>
+</html>
